@@ -1,0 +1,80 @@
+
+{% assign author = page.author | default: page.authors[0] | default: site.author %}
+{% assign author = site.data.authors[author] | default: author %}
+
+
+
+
+
+
+<section class="flex flex-col gap-4 justify-center items-center w-full h-full px-4 py-6 my-12 mx-auto max-w-xl rounded-xl border border-[#7285a545]"  itemscope itemtype="https://schema.org/Person">
+
+    <article class="flex flex-row gap-4 justify-center items-center">
+        {% if author.avatar %}
+          <div class="author__avatar flex items-center justify-center">
+            {% if author.avatar contains "://" %}
+              {% assign author_src = author.avatar %}
+            {% else %}
+              {% assign author_src = author.avatar | relative_url %}
+            {% endif %}
+
+            {% if author.home %}
+              {% if author.home contains "://" %}
+                {% assign author_link = author.home %}
+              {% else %}
+                {% assign author_link = author.home | relative_url %}
+              {% endif %}
+              <a href="{{ author_link }}">
+                <img src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
+              </a>
+            {% else %}
+              <img class="autor__image w-20 h-20 rounded-semi object-cover" src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
+            {% endif %}
+          </div>
+        {% endif %}
+
+        <div class="author__content flex flex-col items-start">
+          {% if author.home %}
+            <a class="" href="{{ author_link }}">
+              <p class="web__name text-6xl">Gamer Blog</p>
+              <!-- <h3 class="author__name" itemprop="name">{{ author.name }}</h3> -->
+              <p class="author__name text-2xl">by <span class="text-3xl">Fabricio Jordán</span></p>
+            </a>
+          {% else %}
+            <p class="web__name text-2xl font-bold">Gamer Blog</p>
+            <!-- <h3 class="text-cyan-300  author__name" itemprop="name">{{ author.name }}</h3> -->
+            <p class="author__name text-base">by Fabricio Jordán</p>
+          {% endif %}
+          {% if author.bio %}
+            <p class="leading-relaxed author__bio" itemprop="description">
+              {{ author.bio }}
+            </p>
+          {% endif %}
+        </div>
+    </article>
+
+    <article class="show_author_profile flex flex-col justify-center items-center gap-4">
+
+        <section class="about_me flex flex-col gap-2 justify-start items-center">
+            <h5 class="about_me-title text-2xl xl:textl-3xl">Sobre Mí</h5>
+
+            <article class="font-medium md:text-base 2xl:text-xl">
+                <p> Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dicta fugiat ut, sed, quis magni iure, ullam natus corrupti totam ipsa animi est cupiditate error! Minus maxime in odit autem accusamus. Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+            </article>
+        </section>
+
+    </article>
+
+</section>
+
+
+
+<!--
+<div class="author__profile flex flex-row gap-4 items-center justify-center py-2 m-0">
+
+
+
+</div>
+
+-->
+<hr class="max-w-7/12 p-auto m-auto">

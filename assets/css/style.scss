@@ -6,53 +6,299 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-/* override syntax highlighting (base16) */
-$base00: #111111 !default;
-$base01: #242422 !default;
-$base02: #484844 !default;
-$base03: #6c6c66 !default;
-$base04: #918f88 !default;
-$base05: #b5b3aa !default;
-$base06: #d9d7cc !default;
-$base07: #fdfbee !default;
-$base08: #ff6c60 !default;
-$base09: #e9c062 !default;
-$base0a: #ffffb6 !default;
-$base0b: #a8ff60 !default;
-$base0c: #c6c5fe !default;
-$base0d: #96cbfe !default;
-$base0e: #ff73fd !default;
-$base0f: #b18a3d !default;
-
-
-html {
-  font-size: 16px; // global font size
-}
-
-html body {
-  margin-bottom: 0!important;
-  padding-bottom: 147.375px
-}
+/* ==========================================================================
+   Variables
+   ========================================================================== */
 
 /*
-html a:visited{
-  color: oklch(0.789 0.154 211.53);
-}
-*/
+   Typography
+   ========================================================================== */
 
-html figcaption a:hover {
-  color: oklch(0.588 0.158 241.966);
-}
+$doc-font-size: 16 !default;
 
-html a:hover {
-  outline: 0;
-}
+/* paragraph indention */
+$paragraph-indent: false !default; // true, false (default)
+$indent-var: 1.3em !default;
 
-html hr {
-/*   margin: 0.5em 0; */
-  border-top: 1px solid #373d48;
-}
+/* system typefaces */
+$serif: Georgia, Times, serif !default;
+$sans-serif: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI",
+  "Helvetica Neue", "Lucida Grande", Arial, sans-serif !default;
+$monospace: Monaco, Consolas, "Lucida Console", monospace !default;
 
+/* sans serif typefaces */
+$sans-serif-narrow: $sans-serif !default;
+$helvetica: Helvetica, "Helvetica Neue", Arial, sans-serif !default;
+
+/* serif typefaces */
+$georgia: Georgia, serif !default;
+$times: Times, serif !default;
+$bodoni: "Bodoni MT", serif !default;
+$calisto: "Calisto MT", serif !default;
+$garamond: Garamond, serif !default;
+
+$global-font-family: $sans-serif !default;
+$header-font-family: $sans-serif !default;
+$caption-font-family: $serif !default;
+
+/* type scale */
+$type-size-1: 2.441em !default; // ~39.056px
+$type-size-2: 1.953em !default; // ~31.248px
+$type-size-3: 1.563em !default; // ~25.008px
+$type-size-4: 1.25em !default; // ~20px
+$type-size-5: 1em !default; // ~16px
+$type-size-6: 0.75em !default; // ~12px
+$type-size-7: 0.6875em !default; // ~11px
+$type-size-8: 0.625em !default; // ~10px
+
+/*
+   Colors
+   ========================================================================== */
+
+$gray: #7a8288 !default;
+$dark-gray: mix(#000, $gray, 40%) !default;
+$darker-gray: mix(#000, $gray, 60%) !default;
+$light-gray: mix(#fff, $gray, 50%) !default;
+$lighter-gray: mix(#fff, $gray, 90%) !default;
+
+$background-color: #fff !default;
+$code-background-color: #fafafa !default;
+$code-background-color-dark: $light-gray !default;
+$text-color: $dark-gray !default;
+$muted-text-color: mix(#fff, $text-color, 35%) !default;
+$border-color: $lighter-gray !default;
+$form-background-color: $lighter-gray !default;
+
+$primary-color: #6f777d !default;
+$success-color: #3fa63f !default;
+$warning-color: #d67f05 !default;
+$danger-color: #ee5f5b !default;
+$info-color: #3b9cba !default;
+$focus-color: $primary-color !default;
+$active-color: mix(#fff, $primary-color, 80%) !default;
+
+/* YIQ color contrast */
+$yiq-contrasted-dark-default: $dark-gray !default;
+$yiq-contrasted-light-default: #fff !default;
+$yiq-contrasted-threshold: 175 !default;
+$yiq-debug: false !default;
+
+/* brands */
+$behance-color: #1769ff !default;
+$bitbucket-color: #205081 !default;
+$dribbble-color: #ea4c89 !default;
+$facebook-color: #3b5998 !default;
+$flickr-color: #ff0084 !default;
+$foursquare-color: #0072b1 !default;
+$github-color: #171516 !default;
+$gitlab-color: #e24329 !default;
+$google-plus-color: #dd4b39 !default;
+$instagram-color: #517fa4 !default;
+$lastfm-color: #d51007 !default;
+$linkedin-color: #007bb6 !default;
+$mastodon-color: #2b90d9 !default;
+$pinterest-color: #cb2027 !default;
+$reddit-color: #ff4500 !default;
+$rss-color: #fa9b39 !default;
+$soundcloud-color: #ff3300 !default;
+$stackoverflow-color: #fe7a15 !default;
+$tumblr-color: #32506d !default;
+$twitter-color: #55acee !default;
+$vimeo-color: #1ab7ea !default;
+$vine-color: #00bf8f !default;
+$youtube-color: #bb0000 !default;
+$xing-color: #006567 !default;
+
+/* links */
+$link-color: mix(#000, $info-color, 15%) !default;
+$link-color-hover: mix(#000, $link-color, 25%) !default;
+$link-color-visited: mix(#fff, $link-color, 15%) !default;
+$masthead-link-color: $primary-color !default;
+$masthead-link-color-hover: mix(#000, $primary-color, 25%) !default;
+$navicon-link-color-hover: mix(#fff, $primary-color, 75%) !default;
+
+/* syntax highlighting (base16) */
+$base00: #263238 !default;
+$base01: #2e3c43 !default;
+$base02: #314549 !default;
+$base03: #546e7a !default;
+$base04: #b2ccd6 !default;
+$base05: #eeffff !default;
+$base06: #eeffff !default;
+$base07: #ffffff !default;
+$base08: #f07178 !default;
+$base09: #f78c6c !default;
+$base0a: #ffcb6b !default;
+$base0b: #c3e88d !default;
+$base0c: #89ddff !default;
+$base0d: #82aaff !default;
+$base0e: #c792ea !default;
+$base0f: #ff5370 !default;
+
+/* override syntax highlighting (base16) */
+$base10: #111111 !default;
+$base11: #242422 !default;
+$base12: #484844 !default;
+$base13: #6c6c66 !default;
+$base14: #918f88 !default;
+$base15: #b5b3aa !default;
+$base16: #d9d7cc !default;
+$base17: #fdfbee !default;
+$base18: #ff6c60 !default;
+$base19: #e9c062 !default;
+$base1a: #ffffb6 !default;
+$base1b: #a8ff60 !default;
+$base1c: #c6c5fe !default;
+$base1d: #96cbfe !default;
+$base1e: #ff73fd !default;
+$base1f: #b18a3d !default;
+/*
+   Breakpoints
+   ========================================================================== */
+
+$small: 600px !default;
+$medium: 768px !default;
+$medium-wide: 900px !default;
+$large: 1024px !default;
+$x-large: 1280px !default;
+
+/*
+   Grid
+   ========================================================================== */
+
+$right-sidebar-width-narrow: 100px !default;
+$right-sidebar-width: 200px !default;
+$right-sidebar-width-wide: 200px !default;
+
+/*
+   Other
+   ========================================================================== */
+
+$border-radius: 4px !default;
+$box-shadow: 0 1px 1px rgba(0, 0, 0, 0.125) !default;
+$nav-height: 2em !default;
+$nav-toggle-height: 2rem !default;
+$navicon-width: 1.5rem !default;
+$navicon-height: 0.25rem !default;
+$global-transition: all 0.2s ease-in-out !default;
+$intro-transition: intro 0.3s both !default;
+
+
+@layer base {
+
+  a {
+    text-decoration: none;
+  }
+
+  html {
+    font-size: 16px; // global font size
+  }
+
+  html body {
+    margin-bottom: 0!important;
+    padding-bottom: 147.375px
+  }
+
+  /*
+  html a:visited{
+    color: oklch(0.789 0.154 211.53);
+  }
+  */
+
+  html figcaption a:hover {
+    color: oklch(0.588 0.158 241.966);
+  }
+
+  html a:hover {
+    outline: 0;
+  }
+
+  html hr {
+  /*   margin: 0.5em 0; */
+    border-top: 1px solid #373d48;
+  }
+
+  html {
+    /* sticky footer fix */
+    position: relative;
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: $text-color;
+    font-family: $global-font-family;
+    line-height: 1.5;
+
+    &.overflow--hidden {
+      /* when primary navigation is visible, the content in the background won't scroll */
+      overflow: hidden;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    line-height: 1.2;
+    font-family: $header-font-family;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: $type-size-3;
+  }
+
+  h2 {
+    font-size: $type-size-4;
+  }
+
+  h3 {
+    font-size: $type-size-5;
+  }
+
+  h4 {
+    font-size: $type-size-6;
+  }
+
+  h5 {
+    font-size: $type-size-6;
+  }
+
+  h6 {
+    font-size: $type-size-6;
+  }
+
+
+  /* ==========================================================================
+     STYLE RESETS
+     ========================================================================== */
+
+  * { box-sizing: border-box; }
+
+  html {
+    /* apply a natural box layout model to all elements */
+    box-sizing: border-box;
+    background-color: $background-color;
+    font-size: 16px;
+
+
+
+
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+
+
+
+
+
+
+}
 
 
 /*   CSS con clases   */
@@ -160,29 +406,7 @@ html .normal-case{
   text-transform: none;
 }
 
-html .text-xs{
-  font-size: 0.75em;
-}
 
-html .text-sm{
-  font-size: 0.875em;
-}
-
-html .text-base{
-  font-size: 1em;
-}
-
-html .text-lg{
-  font-size: 1.125em;
-}
-
-html .text-xl{
-  font-size: 1.25em;
-}
-
-html .text-2xl{
-  font-size: 1.5em;
-}
 
 html .font-normal{
   font-weight: 400;
@@ -325,65 +549,116 @@ html .layout--single .breadcrumbs .current{
   }
 }
 
-html .breadcrumbs ol li .current{
-
-}
 
 
-html .page nav.pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 1em;
-  margin-top: 1em;
+/*
+     Post pagination navigation links
+     ========================================================================== */
+
+.pagination {
+    @include clearfix();
+
+       ul {
+         margin: 0;
+         padding: 0;
+         list-style-type: none;
+         font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI",
+           "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+       }
+
+       li {
+         display: block;
+         float: left;
+         margin-left: -1px;
+
+         a {
+           display: block;
+           margin-bottom: 0.25em;
+           font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI",
+             "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+           font-size: 14px;
+           font-weight: bold;
+           line-height: 1.5;
+           text-align: center;
+           border-radius: 0;
+
+           &.current,
+           &.current.disabled {
+             color: #fff;
+             background: #6f777d;
+           }
+
+           &.disabled {
+             pointer-events: none;
+             cursor: not-allowed;
+           }
+         }
+
+         &:first-child {
+           margin-left: 0;
+
+           a {
+             border-top-left-radius: 4px;
+             border-bottom-left-radius: 4px;
+           }
+         }
+
+         &:last-child {
+           a {
+             border-top-right-radius: 4px;
+             border-bottom-right-radius: 4px;
+           }
+         }
+       }
+
+       /* next/previous buttons */
+       &--pager {
+         font-family: -apple-system, BlinkMacSystemFont, "Roboto", "Segoe UI",
+           "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+         font-weight: bold;
+         text-align: center;
+         text-decoration: none;
+
+
+
+         &:first-child {
+           border-top-right-radius: 0;
+           border-bottom-right-radius: 0;
+         }
+
+         &:last-child {
+           margin-left: -1px;
+           border-top-left-radius: 0;
+           border-bottom-left-radius: 0;
+         }
+
+         &.disabled {
+           pointer-events: none;
+           cursor: not-allowed;
+         }
+       }
+     }
+
+
+.page__content + .pagination,
+.page__meta + .pagination,
+.page__share + .pagination,
+.page__comments + .pagination {
+  margin-top: 2em;
+  padding-top: 2em;
+  border-top: 1px solid #6f777d;
 }
 
 html nav.pagination::after{
   content: unset;
 }
 
-html .pagination__previous,
-html .pagination__next{
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-html .pagination__previous span,
-html .pagination__next span{
-  font-size: 0.765em;
-  color: #d3d3d3;
-}
-
 html .pagination .pagination--pager:not(.disabled) {
-  display: inline-block;
   float: unset;
-  margin: 0.6em 0em;
   width: unset;
-  font-size: 1em;
   -webkit-transition: all 0.2s ease-out;
-  max-width: 160px;
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
-}
-
-
-@media (min-width: 768px){
-  html .pagination .pagination--pager:not(.disabled) {
-    max-width: 280px;
-  }
-}
-
-@media (min-width: 1280px){
-  html .pagination .pagination--pager:not(.disabled) {
-    max-width: 350px;
-  }
-}
-
-html .pagination .pagination--pager:hover:not(.disabled){
-  color: #0095ff;
 }
 
 html .pagination .post__disabled{
@@ -398,13 +673,11 @@ html .pagination .post__disabled{
 }
 
 html .main__post .page__meta{
-  padding-bottom: 1em;
   font-size: 0.8em;
 }
 
 @media (min-width: 1024px){
   html .main__post .page__meta{
-    padding-bottom: 2em;
     font-size: 1em;
   }
 }
@@ -555,15 +828,10 @@ html .archive {
 
 html .archive__subtitle{
   font-size: 1.25em;
-  padding-top: 1em;
-  padding-bottom: 0.5em;
 }
 
 html .home .archive__subtitle{
   font-size: 1.1em;
-  padding-top: 1.5em;
-  padding-bottom: 0em;
-  border: 0;
 }
 
 
@@ -587,8 +855,6 @@ html .taxonomy__index {
   list-style: none;
 }
 
-
-
 /*
 ==========================================
 ====  FOOTER  ====
@@ -598,11 +864,6 @@ html .taxonomy__index {
 
 html .page__footer footer {
   padding: 0 1em 1em;
-}
-
-
-html footer.page__meta {
-  padding-top: 2em;
 }
 
 
@@ -689,13 +950,11 @@ html .footer__back-to-top{
   font-size: 0.95rem;
   font-weight: 600;
   padding: 0.65rem 1rem;
-  text-decoration: none;
   transition: color 0.2s ease, background 0.2s ease;
 
   &:hover {
     color: #16c8d1;
     background: rgba(22, 200, 209, 0.08);
-    text-decoration: none;
   }
 
   &.is-active {
@@ -703,4 +962,61 @@ html .footer__back-to-top{
     background: rgba(22, 200, 209, 0.12);
     box-shadow: inset 0 -2px 0 #16c8d1;
   }
+}
+
+
+
+
+
+ul li, ol li{
+    margin-bottom: 0.5em;
+    display: list-item;
+    unicode-bidi: isolate;
+}
+
+ul {
+    list-style-type: disc;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    padding-inline-start: 40px;
+}
+
+.page h2{
+    margin-block-start: 0.83em;
+    margin-block-end: 0.83em;
+}
+.page h3{
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+}
+
+.page hr{
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+}
+
+.page code{
+    margin-inline: 0.2em;
+}
+
+
+.nav__list {
+    display: flex;
+    justify-content: center;
+}
+
+/*
+   Page meta
+   ========================================================================== */
+
+.page__meta {
+  color: $muted-text-color;
+  font-family: $sans-serif;
+  font-size: $type-size-6;
+}
+
+.page__meta-title {
+  margin-bottom: 10px;
+  font-size: $type-size-6;
+  text-transform: uppercase;
 }

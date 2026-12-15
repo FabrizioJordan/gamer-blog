@@ -4,6 +4,7 @@ layout: archive
 
 {{ content }}
 
+
 {% assign tags_max = 0 %}
 {% for tag in site.tags %}
   {% if tag[1].size > tags_max %}
@@ -11,12 +12,13 @@ layout: archive
   {% endif %}
 {% endfor %}
 
+
 <ul class="taxonomy__index">
   {% for i in (1..tags_max) reversed %}
     {% for tag in site.tags %}
       {% if tag[1].size == i %}
           <li>
-            <a class="text-cyan-300-hover" href="#{{ tag[0] | slugify }}">
+            <a class="hover:text-cyan-300" href="#{{ tag[0] | slugify }}">
               <strong>{{ tag[0] }}</strong>
               <span class="taxonomy__count">{{ i }}</span>
             </a>
@@ -26,17 +28,23 @@ layout: archive
   {% endfor %}
 </ul>
 
+
 {% for i in (1..tags_max) reversed %}
   {% for tag in site.tags %}
     {% if tag[1].size == i %}
-      <section id="{{ tag[0] | slugify | downcase }}" class="taxonomy__section">
-        <h2 class="archive__subtitle m-0">{{ tag[0] }}</h2>
+
+      <section id="{{ tag[0] | slugify | downcase }}" class="taxonomy__section flex flex-col gap-2 justify-center items-stretch mt-2 pb-1">
+
+        <h2 class="archive__subtitle m-0 pb-1">{{ tag[0] }}</h2>
+
         <div class="flex flex-col gap-4 entries-{{ page.entries_layout | default: 'list' }}">
-          {% for post in tag.last %}
-            {% include posts/archive-single.html type=page.entries_layout %}
-          {% endfor %}
+            {% for post in tag.last %}
+                {% include posts/archive-single.html type=page.entries_layout %}
+            {% endfor %}
         </div>
+
       </section>
+
     {% endif %}
   {% endfor %}
 {% endfor %}

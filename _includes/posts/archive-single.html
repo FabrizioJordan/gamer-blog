@@ -62,49 +62,57 @@
       </h2>
 
 
-      <div class="flex flex-col gap-0.5">
+      <section class="flex flex-col gap-0.5">
 
-          <!-- Calendario -->
-          <span class="flex flex-row justify-between tracking-wide">
-              <div class="archive__item-categories">
-                  {% for category in post.categories %}
-                  <span class="archive__item-category text-sm font-medium">
-                      {{ category }}
-                  </span>
-                  {% endfor %}
-              </div>
+          <article>
 
-              <p class="page__meta text-xs archive__item-time-home">
-                {% if post.last_modified_at %}
-                  <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
-                  <time datetime="{{ post.last_modified_at | date: "%Y-%m-%d" }}">
-                  {{ post.last_modified_at | date: "%B %d, %Y" }}
-                  </time>&emsp;
-                {% elsif post.date %}
-                  <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
-                  <time datetime="{{ post.date | date_to_xmlschema }}">
-                    {{ post.date | date: "%B %d, %Y " }}
-                  </time>&emsp;
-                {% endif %}
-                {% if post.read_time %}
-                  <i class="fa fa-clock-o" aria-hidden="true"></i>
-                  &nbsp;
-                {% include posts/read-time.html %}{% endif %}
-              </p>
-          </span>
+              <!-- Calendario -->
+              <span class="flex flex-row justify-between tracking-wide">
+                  <div class="archive__item-categories">
+                      {% for category in post.categories %}
+                      <span class="archive__item-category text-sm font-medium">
+                          {{ category }}
+                      </span>
+                      {% endfor %}
+                  </div>
+
+                  <p class="page__meta text-xs archive__item-time-home">
+                    {% if post.last_modified_at %}
+                      <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
+                      <time datetime="{{ post.last_modified_at | date: "%Y-%m-%d" }}">
+                      {{ post.last_modified_at | date: "%B %d, %Y" }}
+                      </time>&emsp;
+                    {% elsif post.date %}
+                      <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
+                      <time datetime="{{ post.date | date_to_xmlschema }}">
+                        {{ post.date | date: "%B %d, %Y " }}
+                      </time>&emsp;
+                    {% endif %}
+                    {% if post.read_time %}
+                      <i class="fa fa-clock-o" aria-hidden="true"></i>
+                      &nbsp;
+                    {% include posts/read-time.html %}{% endif %}
+                  </p>
+              </span>
+
+          </article>
 
 
+          <article>
             <!-- Descripcion -->
             {% if post.excerpt %}
-              <p class="archive__item-excerpt archive__item-excerpt-home text-sm" itemprop="description">
+
+            <p class="archive__item-excerpt archive__item-excerpt-home text-sm" itemprop="description">
                 {% if post.header.teaser_home_page %}
-                  <img src="{{ post.header.teaser }}" alt="" style="float: right;margin-right:10px; margin-left:20px; margin-bottom:10px; height:120px;">
+                    <img src="{{ post.header.teaser }}" alt="" style="float: right;margin-right:10px; margin-left:20px; margin-bottom:10px; height:120px;">
                 {% endif %}
                 {{ post.excerpt | markdownify | strip_html | truncate: 1024 }}
-              </p>
-            {% endif %}
+            </p>
 
-      </div>
+            {% endif %}
+        </article>
+
+      </section>
 
     </article>
   </div>
@@ -117,7 +125,9 @@
    <div class="{{ include.type | default: "list" }}__item">
 
     <!-- Padre de todos los divs -->
-    <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    <article class="archive__item flex flex-col gap-1 justify-start items-start" itemscope itemtype="https://schema.org/CreativeWork">
+
+
       {% if include.type == "grid" and teaser %}
         <div class="archive__item-teaser">
           <img src=
@@ -128,10 +138,7 @@
             {% endif %}
             alt="">
         </div>
-
       {% endif %}
-
-
 
       <!-- Titulo -->
       <h2 class="archive__item-title" itemprop="headline">
@@ -154,6 +161,7 @@
 
       <!-- Calendario -->
       <p class="page__meta text-xs">
+
         {% if post.last_modified_at %}
           <i class="fa fa-fw fa-calendar" aria-hidden="true"></i>
           <time datetime="{{ post.last_modified_at | date: "%Y-%m-%d" }}">

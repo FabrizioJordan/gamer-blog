@@ -1,26 +1,37 @@
 {% if page.previous and page.next %}
 
+<!--
 
-  <nav class="pagination">
-    <div class="pagination__previous">
-      <span class="pagination--text">
+-->
+
+  <nav class="pagination tracking-wide float-left w-full flex justify-between items-center pt-4 mt-4 gap-16 sm:gap-12 md:gap-8 *:whitespace-nowrap whitespace-nowrap *:text-ellipsis text-ellipsis">
+
+      <!-- Pagination Previous -->
+    <div class="pagination__previous flex flex-col items-start justify-center">
+      <span class="pagination--text not-disabled:text-xs not-disabled:md:text-sm not-disabled:xl:text-base not-disabled:text-[#d3d3d3]">
         {{ site.data.ui-text[site.locale].pagination_previous | default: "Anterior Post" }}
       </span>
 
-      <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">
+      <a href="{{ page.previous.url | relative_url }}" title="{{ page.previous.title | markdownify | strip_html }}"
+          class="pagination--pager not-disabled:transition-colors not-disabled:duration-300 not-disabled:text-[#78c7ff] not-disabled:hover:text-[#004cff] not-disabled:my-2.5 not-disabled:mx-0 not-disabled:overflow-hidden not-disabled:inline-block max-w-60 md:max-w-80 xl:max-w-md not-disabled:text-sm not-disabled:lg:text-base not-disabled:xl:text-xl"
+      >
         {{ page.previous.title | markdownify | strip_html }}
       </a>
     </div>
 
-    <div class="pagination__next">
-      <span class="pagination--text">
+    <!-- Pagination Next -->
+    <div class="pagination__next flex flex-col items-start justify-center">
+      <span class="pagination--text not-disabled:text-xs not-disabled:md:text-sm not-disabled:xl:text-base not-disabled:text-[#d3d3d3]">
         {{ site.data.ui-text[site.locale].pagination_next | default: "Siguiente Post" }}
       </span>
 
-      <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">
+      <a href="{{ page.next.url | relative_url }}" title="{{ page.next.title | markdownify | strip_html }}"
+          class="pagination--pager not-disabled:transition-colors not-disabled:duration-300 not-disabled:text-[#78c7ff] not-disabled:hover:text-[#004cff] not-disabled:my-2.5 not-disabled:mx-0 not-disabled:overflow-hidden not-disabled:inline-block max-w-60 md:max-w-80 xl:max-w-md not-disabled:text-sm not-disabled:lg:text-base not-disabled:xl:text-xl"
+      >
         {{ page.next.title | markdownify | strip_html }}
       </a>
     </div>
+
   </nav>
 
 
@@ -74,7 +85,7 @@
       </span>
 
       <a href="{{ page.previous.url | relative_url }}" class="pagination--pager" title="{{ page.previous.title | markdownify | strip_html }}">
-        
+
       </a>
     </div>
 
@@ -84,14 +95,14 @@
       </span>
 
       <a href="{{ page.next.url | relative_url }}" class="pagination--pager" title="{{ page.next.title | markdownify | strip_html }}">
-        
+
       </a>
     </div>
   </nav>
 
   <a href="#" class="pagination--pager disabled post__disabled">
         {{ site.data.ui-text[site.locale].pagination_next | default: "Siguiente Post" }}
-      </a> 
+      </a>
 <a href="#" class="pagination--pager disabled post__disabled">
     </a>
 

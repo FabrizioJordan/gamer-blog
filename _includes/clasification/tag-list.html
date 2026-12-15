@@ -6,6 +6,7 @@
 {% endcase %}
 
 {% if site.tag_archive.path %}
+
   {% comment %}
     <!-- Sort alphabetically regardless of case e.g. a B c d E -->
     <!-- modified from http://www.codeofclimber.ru/2015/sorting-site-tags-in-jekyll/ -->
@@ -18,24 +19,33 @@
   {% endcapture %}
   {% assign tag_hashes = page_tags | split: ',' | sort %}
 
-  <p class="page__taxonomy">
-    <strong>
-      <i class="fas fa-fw fa-tags" aria-hidden="true"></i> 
-      {{ site.data.ui-text[site.locale].tags_label | default: "Tags:" }} 
+  <p class="page__taxonomy flex items-center flex-row gap-2">
+
+    <strong class="flex flex-row gap-2 items-center">
+      <i class="fas fa-fw fa-tags fa-xs" aria-hidden="true"></i>
+      {{ site.data.ui-text[site.locale].tags_label | default: "Tags:" }}
     </strong>
-    <span itemprop="keywords">
+
+    <span itemprop="keywords" class="flex flex-row gap-2 items-center">
     {% for hash in tag_hashes %}
+
       {% assign keyValue = hash | split: '#' %}
       {% capture tag_word %}
         {{ keyValue[1] | strip_newlines }}
       {% endcapture %}
-      <a href="{{ tag_word | slugify | prepend: path_type | prepend: site.tag_archive.path | relative_url }}" class="page__taxonomy-item" rel="tag">
+      <a href="{{ tag_word | slugify | prepend: path_type | prepend: site.tag_archive.path | relative_url }}" rel="tag"
+          class="page__taxonomy-item py-1 px-2 border border-[#292e36] rounded-sm text-white hover:text-[#00dfff] duration-300 transition-colors"
+      >
         {{ tag_word }}
       </a>
+
         {% unless forloop.last %}
-      <span class="sep">, </span>
-      {% endunless %}
+        <span class="sep">, </span>
+        {% endunless %}
+
     {% endfor %}
     </span>
+
   </p>
+
 {% endif %}

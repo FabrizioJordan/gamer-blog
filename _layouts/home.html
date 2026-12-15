@@ -4,18 +4,79 @@ layout: archive
 
 {{ content }}
 
-<h3 class="archive__subtitle m-0">{{ site.data.ui-text[site.locale].recent_posts | default: "Posts Recientes" }}</h3>
+<h3 class="archive__subtitle m-0 border-0">
+  {{ site.data.ui-text[site.locale].recent_posts | default: "Inicio" }}
+</h3>
 
 
+<!-- Solo en el inicio -->
 {% if page.url == "/" %}
 
-  <div class="flex flex-col gap-2">
-    {% for post in paginator.posts %}
-      <hr>
-      {% include posts/archive-single.html %}
+  <div class="flex flex-col gap-8 py-2">
+
+    {% assign home_posts = paginator.posts | slice: 0, 6 %}
+
+    {% for post in home_posts %}
+
+        {% if forloop.first %}
+
+        <!-- Primera publicación: destacada -->
+        <article class="post-card post-card_featured flex flex-col gap-2 rounded-md border border-[#ffffff24]">
+          <div class="rounded-md overflow-hidden relative flex flex-col items-end justify-end">
+              {% if post.header.teaser %}
+                <img src="{{ post.header.teaser | relative_url }}" alt="{{ post.title }}" class="post-card__image rounded-md object-cover w-full -h-full scale-110 hover:scale-115 transition-all duration-300 opacity-80 hover:opacity-100">
+              {% endif %}
+                <a href="{{ post.url | relative_url }}" class="absolute py-2 px-4 font-semibold text-base leading-tight text-white bg-[#5386ff] hover:bg-[#1028418f] rounded-[100px] border-2 border-[#0000004d] hover:border-[#00ccff] transition-colors duration-500 mb-4 mr-4">Ver Más <p class="font-bold inline text-xl">→</p></a>
+          </div>
+
+          <div class="px-4 py-2">
+              {% include posts/archive-single.html %}
+          </div>
+        </article>
+
+    {% else %}
+
+
+      {% if post.header.teaser %}
+
+      <!-- Resto de publicaciones: compactas CON IMAGENES-->
+        <article class="post-card post-card_compact flex flex-row gap-y-2 gap-x-4 rounded-md border border-[#ffffff24] ">
+          <div class="w-2/6 shrink-0 rounded-md overflow-hidden">
+                <img src="{{ post.header.teaser | relative_url }}" alt="{{ post.title }}" class="post-card__image rounded-md object-cover w-full h-full scale-110 hover:scale-115 transition-all duration-300">
+          </div>
+
+          <div class="w-4/6 h-full px-1 pt-3 pb-2 pr-4">
+              {% include posts/archive-single.html %}
+          </div>
+        </article>
+        {% endif %}
+
+        <!-- Resto de publicaciones: compactas  SIN IMAGENES-->
+        {% unless post.header.teaser %}
+
+          <article class="post-card post-card_compact flex flex-row gap-4 rounded-md border border-[#ffffff24]">
+
+            <div class="px-3 py-1 w-full">
+                {% include posts/archive-single.html %}
+            </div>
+          </article>
+        {% endunless %}
+
+    {% endif %}
+
     {% endfor %}
+
+    <div>
+        <a href="{{ '/all-posts/' | relative_url }}" class="m-0 font-medium md:text-base xl:text-lg leading-tight text-white underline hover:no-underline">
+            Ver todas las publicaciones <p class="inline">→</p>
+        </a>
+    </div>
+
   </div>
 
+  {% include author/author-show-profile.html %}
+
+<!-- Fuera del Inicio -->
 {% else %}
 
   <div class="flex flex-col gap-4">

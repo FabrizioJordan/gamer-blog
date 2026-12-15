@@ -12,7 +12,7 @@ layout: archive
   <ul class="taxonomy__index">
 
     <li>
-      <a href="#guides-list" class="text-cyan-300-hover is-active" data-guide-filter="all">
+      <a href="#guides-list" class="hover:text-cyan-300 is-active" data-guide-filter="all">
         <strong>Todos</strong>
         <span class="taxonomy__count">{{ guide_posts.size }}</span>
       </a>
@@ -23,7 +23,7 @@ layout: archive
 
       {% if matching_posts.size > 0 %}
         <li>
-          <a href="#guides-list" class="text-cyan-300-hover" data-guide-filter="{{ tag[0] | slugify }}">
+          <a href="#guides-list" class="hover:text-cyan-300" data-guide-filter="{{ tag[0] | slugify }}">
             <strong>{{ tag[0] }}</strong>
             <span class="taxonomy__count">{{ matching_posts.size }}</span>
           </a>

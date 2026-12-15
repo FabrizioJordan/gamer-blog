@@ -6,12 +6,13 @@
    Breadcrumb navigation links
    ========================================================================== */
 
+
 .breadcrumbs {
   @include clearfix;
   margin: 0 auto;
   max-width: 100%;
   padding-left: 1em;
-  padding-right: 1em; 
+  padding-right: 1em;
   font-family: $sans-serif;
   -webkit-animation: $intro-transition;
   animation: $intro-transition;
@@ -55,105 +56,6 @@
   }
 }
 
-/*
-     Post pagination navigation links
-     ========================================================================== */
-
-.pagination {
-  @include clearfix();
-  float: left;
-  margin-top: 1em;
-  width: 100%;
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
-    font-family: $sans-serif;
-  }
-
-  li {
-    display: block;
-    float: left;
-    margin-left: -1px;
-
-    a {
-      display: block;
-      margin-bottom: 0.25em;
-      padding: 0.5em 1em;
-      font-family: $sans-serif;
-      font-size: 14px;
-      font-weight: bold;
-      line-height: 1.5;
-      text-align: center;
-      text-decoration: none;
-      border: 1px solid mix(#000, $border-color, 25%);
-      border-radius: 0;
-
-      &.current,
-      &.current.disabled {
-        color: #fff;
-        background: $primary-color;
-      }
-
-      &.disabled {
-        pointer-events: none;
-        cursor: not-allowed;
-      }
-    }
-
-    &:first-child {
-      margin-left: 0;
-
-      a {
-        border-top-left-radius: $border-radius;
-        border-bottom-left-radius: $border-radius;
-      }
-    }
-
-    &:last-child {
-      a {
-        border-top-right-radius: $border-radius;
-        border-bottom-right-radius: $border-radius;
-      }
-    }
-  }
-
-  /* next/previous buttons */
-  &--pager {
-    font-family: $sans-serif;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-
-    
-
-    &:first-child {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-    }
-
-    &:last-child {
-      margin-left: -1px;
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
-    }
-
-    &.disabled {
-      pointer-events: none;
-      cursor: not-allowed;
-    }
-  }
-}
-
-.page__content + .pagination,
-.page__meta + .pagination,
-.page__share + .pagination,
-.page__comments + .pagination {
-  margin-top: 2em;
-  padding-top: 2em;
-  border-top: 1px solid $border-color;
-}
 
 /*
      Priority plus navigation
@@ -200,14 +102,14 @@
     justify-content: center; // Centra los elementos horizontalmente
     flex: 1;
     overflow: hidden;
-  
+
     li {
       flex: none;
     }
-  
+
     a {
       position: relative;
-  
+
       &:before {
         content: "";
         position: absolute;
@@ -219,7 +121,7 @@
         transition: $global-transition;
         transform: scaleX(0) translate3d(0, 0, 0); // hide
       }
-  
+
       &:hover:before {
         transform: scaleX(1); // reveal
       }

@@ -1,22 +1,27 @@
 ---
 layout: single
-title: "Guía Realidea System de Principio a Fin"
+title: "Pokedex Realidea System, es bueno o malo?"
 excerpt: "Si estas empezando a jugar a Realidea System o quieres completar toda la Pokedex, te dejo esta Pokedex completa"
 date: 2025-08-10
 classes: wide
-header:
-  teaser: 
-  teaser_home_page: false
-  icon: 
+
 categories:
   - Reseña
 tags:
   - Nintendo
   - FanGames
   - Pokemon
-  - HackRom
-  - Comunidad
+  
+header:
+  teaser: /assets/images/2025-08-10-apostrophe/2025-08-05(apostrophe-light).png
+  teaser_home_page: false
+  icon: 
 ---  
+
+Link:
+
+[Texto del enlace](https://google.com)
+
 
 Te presento Apostrophe, un editor y lector de archivos Markdown bastante elegante.
 

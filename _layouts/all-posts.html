@@ -1,0 +1,33 @@
+---
+layout: archive
+---
+
+{{ content }}
+
+{% assign categories_max = 0 %}
+{% for category in site.categories %}
+  {% if category[1].size > categories_max %}
+    {% assign categories_max = category[1].size %}
+  {% endif %}
+{% endfor %}
+
+
+{% for i in (1..categories_max) reversed %}
+  {% for category in site.categories %}
+    {% if category[1].size == i %}
+
+        <section id="{{ category[0] | slugify | downcase }}" class="taxonomy__section flex flex-col gap-2 justify-center items-stretch mt-2 pb-1">
+
+            <h2 class="archive__subtitle m-0 pb-1">{{ category[0] }}</h2>
+
+            <div class="flex flex-col gap-4 entries-{{ page.entries_layout | default: 'list' }}">
+                {% for post in category.last %}
+                    {% include posts/archive-single.html type=page.entries_layout %}
+                {% endfor %}
+            </div>
+
+        </section>
+
+    {% endif %}
+  {% endfor %}
+{% endfor %}

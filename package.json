@@ -4,7 +4,9 @@
   "description": "[fabriziojordan.github.io](htpps://fabriziojordan.github.io)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev:jekyll": "bundle exec jekyll serve --livereload",
+    "dev:tailwind": "tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.css --watch",
+    "dev": "concurrently -k -n JEKYLL,TAILWIND \"npm:dev:jekyll\" \"npm:dev:tailwind\""
   },
   "repository": {
     "type": "git",
@@ -20,6 +22,7 @@
   "homepage": "https://github.com/FabrizioJordan/gamer-blog#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
     "tailwindcss": "^4.3.5"
   }
 }

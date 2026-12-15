@@ -4,16 +4,18 @@ title: "Pokedex Realidea System Completa"
 excerpt: "Si estas empezando a jugar a Realidea System o quieres completar toda la Pokedex, te dejo esta Pokedex completa"
 date: 2025-08-10
 classes: wide
-header:
-  teaser: 
-  teaser_home_page: false
-  icon: 
+
 categories:
   - Guía
 tags:
   - Nintendo
   - FanGames
   - Pokemon
+
+header:
+  teaser: /assets/images/2025-08-10-apostrophe/2025-08-06(apostrophe-preview-2).png
+  teaser_home_page: false
+  icon: 
 ---  
 
 Te presento Apostrophe, un editor y lector de archivos Markdown bastante elegante.
