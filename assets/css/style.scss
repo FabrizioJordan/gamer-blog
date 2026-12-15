@@ -526,16 +526,6 @@ html .main__home{
 }
 
 
-html .breadcrumbs:has(~ .main__post) {
-  padding-top: 0em;
-}
-
-@media (min-width: 1024px){
-  html .breadcrumbs:has(~ .main__post) {
-    padding-top: 3.75em;
-  }
-}
-
 html .layout--single .breadcrumbs .current{
   max-width: 220px;
   white-space: nowrap;
@@ -682,16 +672,6 @@ html .main__post .page__meta{
   }
 }
 
-html .main__post .page__inner-wrap{
-  margin-top: 3em;
-}
-
-@media (min-width: 1024px){
-  html .main__post .page__inner-wrap{
-    margin-top: 2em;
-  }
-}
-
 
 html body .sidebar.relative{
   height: unset;
@@ -759,7 +739,6 @@ html .page__title-home{
 
 html .page__inner-wrap{
   padding-right: 0px;
-  margin-top: 1em;
   margin-left: 0;
   margin-right: 0;
 }
@@ -1019,4 +998,92 @@ ul {
   margin-bottom: 10px;
   font-size: $type-size-6;
   text-transform: uppercase;
+}
+
+
+
+/* ==========================================================================
+   MASTHEAD
+   ========================================================================== */
+
+.masthead {
+  position: relative;
+  -webkit-animation: $intro-transition;
+  animation: $intro-transition;
+  -webkit-animation-delay: 0.15s;
+  animation-delay: 0.15s;
+  z-index: 20;
+
+  &__inner-wrap {
+    @include clearfix;
+    margin-left: auto;
+    margin-right: auto;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    font-family: $sans-serif-narrow;
+
+    @include breakpoint($x-large) {
+      max-width: $x-large;
+    }
+
+    nav {
+      z-index: 10;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+.site-logo img {
+  max-height: 2rem;
+}
+
+.site-title {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-item-align: center;
+  align-self: center;
+  font-weight: bold;
+  z-index: 20;
+}
+
+.masthead__menu {
+  float: left;
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+  clear: both;
+
+  .site-nav {
+    margin-left: 0;
+
+    @include breakpoint($small) {
+      float: right;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    clear: both;
+    list-style-type: none;
+  }
+}
+
+.masthead__menu-item {
+  display: block;
+  list-style-type: none;
+  white-space: nowrap;
+
+  &--lg {
+    padding-right: 2em;
+    font-weight: 700;
+  }
 }

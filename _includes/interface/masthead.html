@@ -4,8 +4,15 @@
   {% capture logo_path %}{{ site.logo }}{% endcapture %}
 {% endif %}
 
+{% assign masthead_padding = "py-2" %}
+{% if page.url == "/" %}
+  {% assign masthead_padding = "py-0 pb-2" %}
+{% endif %}
+
+<!-- ESTO ES MASTHEAD -->
+
 <div class="masthead">
-  <div class="masthead__inner-wrap">
+  <div class="masthead__inner-wrap {{ masthead_padding }} px-4 w-full">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav bg-transparent">
         {% unless logo_path == empty %}

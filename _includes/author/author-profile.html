@@ -1,50 +1,53 @@
-{% assign author = page.author | default: page.authors[0] | default: site.author %}
-{% assign author = site.data.authors[author] | default: author %}
 
-<div class="author__profile flex flex-row gap-4 items-center justify-center py-2 m-0" itemscope itemtype="https://schema.org/Person">
 
-  {% if author.avatar %}
-    <div class="author__avatar flex items-center justify-center">
-      {% if author.avatar contains "://" %}
-        {% assign author_src = author.avatar %}
-      {% else %}
-        {% assign author_src = author.avatar | relative_url %}
+    {% assign author = page.author | default: page.authors[0] | default: site.author %}
+    {% assign author = site.data.authors[author] | default: author %}
+
+    <div class="author__profile flex flex-row gap-4 items-center justify-center py-2 m-0" itemscope itemtype="https://schema.org/Person">
+
+      {% if author.avatar %}
+
+        <div class="author__avatar flex items-center justify-center">
+          {% if author.avatar contains "://" %}
+            {% assign author_src = author.avatar %}
+          {% else %}
+            {% assign author_src = author.avatar | relative_url %}
+          {% endif %}
+
+          {% if author.home %}
+            {% if author.home contains "://" %}
+              {% assign author_link = author.home %}
+            {% else %}
+              {% assign author_link = author.home | relative_url %}
+            {% endif %}
+            <a href="{{ author_link }}">
+              <img src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
+            </a>
+          {% else %}
+            <img class="autor__image w-14 h-14 rounded-semi object-cover" src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
+          {% endif %}
+        </div>
+
       {% endif %}
 
-      {% if author.home %}
-        {% if author.home contains "://" %}
-          {% assign author_link = author.home %}
+      <div class="author__content flex flex-col items-start">
+        {% if author.home %}
+          <a class="" href="{{ author_link }}">
+            <p class="web__name text-6xl">Gamer Blog</p>
+            <!-- <h3 class="author__name" itemprop="name">{{ author.name }}</h3> -->
+            <p class="author__name text-2xl">by <span class="text-3xl">Fabricio Jordán</span></p>
+          </a>
         {% else %}
-          {% assign author_link = author.home | relative_url %}
+          <p class="web__name text-2xl font-bold">Gamer Blog</p>
+          <!-- <h3 class="text-cyan-300  author__name" itemprop="name">{{ author.name }}</h3> -->
+          <p class="author__name text-base">by Fabricio Jordán</p>
         {% endif %}
-        <a href="{{ author_link }}">
-          <img src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
-        </a>
-      {% else %}
-        <img class="autor__image w-14 h-14 rounded-semi object-cover" src="{{ author_src }}" alt="{{ author.name }}" itemprop="image">
-      {% endif %}
+        {% if author.bio %}
+          <p class="leading-relaxed author__bio" itemprop="description">
+            {{ author.bio }}
+          </p>
+        {% endif %}
+      </div>
+
+
     </div>
-  {% endif %}
-
-  <div class="author__content flex flex-col items-start">
-    {% if author.home %}
-      <a class="" href="{{ author_link }}">
-        <p class="web__name text-6xl">Gamer Blog</p>
-        <!-- <h3 class="author__name" itemprop="name">{{ author.name }}</h3> -->
-        <p class="author__name text-2xl">by <span class="text-3xl">Fabricio Jordán</span></p>
-      </a>
-    {% else %}
-      <p class="web__name text-2xl font-bold">Gamer Blog</p>
-      <!-- <h3 class="text-cyan-300  author__name" itemprop="name">{{ author.name }}</h3> -->
-      <p class="author__name text-base">by Fabricio Jordán</p>
-    {% endif %}
-    {% if author.bio %}
-      <p class="leading-relaxed author__bio" itemprop="description">
-        {{ author.bio }}
-      </p>
-    {% endif %}
-  </div>
-
-
-</div>
-<hr class="max-w-7/12 p-auto m-auto">

@@ -13,9 +13,17 @@
   <body
   class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}{% if page.url == '/' %} home__no-sidebar-left home {% else %} home__sidebar-left {% endif %} py-8"
   >
-    {% include_cached author/author-profile.html %}
-    {% include_cached interface/masthead.html %}
+
+    {% unless page.url == "/" %}
+        {% include author/author-profile.html %}
+    {% endunless %}
+
+    {% include interface/masthead.html %}
+
+    <hr class="max-w-7/12 p-auto m-auto">
+
     {% include_cached browser-upgrade.html %}
+
 
     <div class="initial-content">
       {{ content }}
